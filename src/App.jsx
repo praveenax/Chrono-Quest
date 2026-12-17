@@ -5,7 +5,7 @@ import PreviewSection from "./Components/PreviewSection";
 
 function App() {
   const [gameover, setGameover] = useState(false);
-  const [showPreview, setShowPreview] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
   const audioRef = useRef(null);
   const musicStarted = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -32,7 +32,9 @@ function App() {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={({ currentTarget }) => {
-          const next = currentTarget.src.endsWith(tracks[0]) ? tracks[1] : tracks[0];
+          const next = currentTarget.src.endsWith(tracks[0])
+            ? tracks[1]
+            : tracks[0];
           currentTarget.src = import.meta.env.BASE_URL + next;
           playMusic();
         }}
@@ -49,18 +51,18 @@ function App() {
           className="previewToggle musicToggle"
           aria-label="Background music"
           aria-pressed={playing}
-          onClick={() => playing ? audioRef.current.pause() : playMusic()}
+          onClick={() => (playing ? audioRef.current.pause() : playMusic())}
         >
           Music {playing ? "on" : "off"}
         </button>
-        <button
+        {/* <button
           type="button"
           className="previewToggle"
           onClick={switchView}
           aria-pressed={showPreview}
         >
           {showPreview ? "Back To Game" : "Open Preview Section"}
-        </button>
+        </button> */}
       </header>
 
       {showPreview ? (

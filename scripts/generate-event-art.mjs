@@ -366,18 +366,7 @@ cards.forEach((card, index) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
   <title id="title">${escapeXml(title)}</title>
   <desc id="desc">Abstract historical illustration for ${escapeXml(title)}.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${bg1}"/>
-      <stop offset="1" stop-color="${bg2}"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
-      <stop offset="0" stop-color="${accent}" stop-opacity=".32"/>
-      <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="640" height="480" fill="url(#bg)"/>
-  <rect width="640" height="480" fill="url(#glow)"/>
+  <rect width="640" height="480" fill="${bg1}"/>
   <g stroke="${light}" stroke-opacity=".11" stroke-width="1">
     <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
   </g>

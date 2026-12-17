@@ -66,7 +66,7 @@
   height: 32px;
   place-items: center;
   border-radius: 9px;
-  background: linear-gradient(145deg, #ffd482, #d99a3e);
+  background: var(--gold);
   color: #21160a;
   font-family: var(--font-display);
   font-size: 14px;
@@ -125,10 +125,7 @@
   width: 100%;
   min-height: 0;
   color: var(--text);
-  background:
-    radial-gradient(circle at 12% 8%, rgba(230, 183, 94, 0.09), transparent 25rem),
-    radial-gradient(circle at 90% 42%, rgba(46, 170, 160, 0.12), transparent 28rem),
-    linear-gradient(180deg, #0b232a 0%, #0c2c32 55%, #081d22 100%);
+  background: #183b36 url("./clock-board.png") repeat;
 }
 
 #scoringArea {
@@ -258,7 +255,7 @@
   padding: 18px 18px 17px;
   border: 1px solid rgba(255, 255, 255, 0.62);
   border-radius: 18px;
-  background: linear-gradient(145deg, #fffaf0 0%, #f1e4ca 100%);
+  background: var(--parchment);
   color: var(--paper-ink);
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
 }
@@ -326,9 +323,7 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 24px;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(230, 183, 94, 0.16), transparent 18rem),
-    linear-gradient(135deg, #16454d 0%, #0d2c34 58%, #0a2228 100%);
+  background: #215248;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     var(--shadow-deep);
@@ -336,13 +331,10 @@
 
 #topRow::before {
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 42px 42px;
+  inset: 9px;
+  border: 1px dashed #799584;
+  border-radius: 16px;
   content: "";
-  mask-image: radial-gradient(circle at center, black, transparent 78%);
   pointer-events: none;
 }
 
@@ -372,7 +364,7 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #ffe29e 0%, #f2b54f 44%, #d36e37 100%);
+  background: var(--gold);
   color: #29170c;
   font-family: var(--font-display);
   font-size: clamp(22px, 2.2vw, 29px);
@@ -413,7 +405,7 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 18px;
-  background: linear-gradient(180deg, #fffaf0 0%, #f1e5cd 100%);
+  background: var(--parchment);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
   cursor: pointer;
 }
@@ -455,7 +447,7 @@
   padding: clamp(20px, 2.6vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 22px;
-  background: linear-gradient(155deg, #fffaf0 0%, #f0e2c7 100%);
+  background: var(--parchment);
   color: var(--paper-ink);
   text-align: center;
   box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38);
@@ -513,7 +505,7 @@
 
 .bankBtn {
   border: 0;
-  background: linear-gradient(135deg, #1e9c8e 0%, #0d7169 100%);
+  background: #176f63;
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(14, 113, 105, 0.28);
 }
@@ -540,7 +532,7 @@
   padding: 16px clamp(16px, 3vw, 40px) 18px;
   overflow: hidden;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(180deg, rgba(9, 40, 46, 0.86), rgba(6, 28, 33, 0.94));
+  background: #102c28;
 }
 
 .timelineHeader {
@@ -659,7 +651,7 @@
   place-items: center;
   border: 2px solid var(--ink-900);
   border-radius: 50%;
-  background: linear-gradient(145deg, #ffd482, #d99a3e);
+  background: var(--gold);
   color: #281809;
   font-family: var(--font-body);
   font-size: 10px;
@@ -746,7 +738,7 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.68);
   border-radius: 16px;
-  background: linear-gradient(180deg, #fffaf0 0%, #f0e2c8 100%);
+  background: var(--parchment);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
 }
 
@@ -835,7 +827,7 @@
   overflow-y: auto;
   border: 1px solid rgba(255, 255, 255, 0.62);
   border-radius: 24px;
-  background: linear-gradient(180deg, #fffaf0 0%, #f0e3ca 100%);
+  background: var(--parchment);
   color: var(--paper-ink);
   text-align: center;
   box-shadow: 0 32px 84px rgba(0, 0, 0, 0.58);
@@ -941,7 +933,7 @@
   padding: 0 24px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f1ba52 0%, #dc8c34 100%);
+  background: var(--gold);
   color: #27180a;
   font-family: var(--font-body);
   font-size: 12px;
@@ -964,9 +956,7 @@
   flex: 1;
   min-height: calc(100vh - 52px);
   padding: clamp(18px, 3vw, 36px);
-  background:
-    radial-gradient(circle at 12% 8%, rgba(230, 183, 94, 0.1), transparent 25rem),
-    linear-gradient(160deg, #0b232a 0%, #123b42 100%);
+  background: #183b36 url("./clock-board.png") repeat;
 }
 
 .previewHeader {
@@ -1034,7 +1024,7 @@
   padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.54);
   border-radius: 16px;
-  background: linear-gradient(180deg, #fffaf0 0%, #f0e4cd 100%);
+  background: var(--parchment);
   color: var(--paper-ink);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
   transition:
