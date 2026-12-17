@@ -848,6 +848,28 @@
   line-height: 1.1;
 }
 
+.roundReview {
+  width: min(100%, 44rem);
+  text-align: left;
+  font-family: var(--font-body);
+  line-height: 1.45;
+}
+
+.roundReview ol {
+  list-style: none;
+  padding: 0;
+}
+
+.roundReview li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(16, 52, 54, 0.18);
+}
+
+.pairCorrect { color: #216246; }
+.pairReversed { color: #962f23; }
+
 .gameoverModal #timeline {
   width: 100%;
   padding: 2px 0 4px;

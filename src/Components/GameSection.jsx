@@ -3,6 +3,7 @@ import cards from "../cards.json";
 import TopSection from "./TopSection";
 import CentralCard from "./CentralCard";
 import Timeline from "./Timeline";
+import RoundReview from "./RoundReview";
 import useRoundScoring, { POINTS_PER_STEP } from "./hooks/useRoundScoring";
 import useGameTimer from "./hooks/useGameTimer";
 import useTimelineState, { TIMELINE_SLOTS } from "./hooks/useTimelineState";
@@ -36,6 +37,7 @@ function GameSection({ gameover, setGameover }) {
   const [isTimedMode, setIsTimedMode] = useState(true);
   const [highScore, setHighScore] = useState(() => getHighScore());
   const [awaitingDecision, setAwaitingDecision] = useState(false);
+  const [misplacedIndex, setMisplacedIndex] = useState(null);
 
   const playableCards = useMemo(() => validateAndNormalizeCards(cards), []);
   const {
@@ -78,6 +80,7 @@ function GameSection({ gameover, setGameover }) {
   }, [gameover, score, highScore]);
 
   const startGame = () => {
+    setMisplacedIndex(null);
     setAwaitingDecision(false);
     beginRound();
     startRound();
@@ -99,6 +102,7 @@ function GameSection({ gameover, setGameover }) {
     const { nextTimeline, placedAt } = insertion;
 
     if (!isPlacementCorrect(nextTimeline, placedAt)) {
+      setMisplacedIndex(placedAt);
       setAwaitingDecision(false);
       bustRound(stopTimer);
       return;
@@ -285,6 +289,7 @@ function GameSection({ gameover, setGameover }) {
               >
                 Play Again!
               </button>
+              <RoundReview timeline={tArr} outcome={roundOutcome} misplacedIndex={misplacedIndex} />
               <Timeline tArr={tArr} isStatic={true} />
             </div>
           ) : (
@@ -313,6 +318,7 @@ function GameSection({ gameover, setGameover }) {
               >
                 Next Round!
               </button>
+              <RoundReview timeline={tArr} outcome={roundOutcome} misplacedIndex={misplacedIndex} />
               <Timeline tArr={tArr} isStatic={true} />
             </div>
           )}

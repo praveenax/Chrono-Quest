@@ -106,6 +106,7 @@ test("risks through a perfect round and banks the full pot", async () => {
   insertAfter("Event E", "Event D");
 
   expect(await screen.findByText("Perfect Timeline!")).toBeInTheDocument();
+  expect(screen.getAllByText("Correct", { exact: true })).toHaveLength(4);
   expect(screen.getByText(/Score 200/)).toBeInTheDocument();
   expect(screen.getByText("+200 banked this round")).toBeInTheDocument();
 });
@@ -136,6 +137,7 @@ test("banks the pot and keeps banked score after a later bust", () => {
   fireEvent.click(screen.getByRole("button", { name: "Bank 20" }));
 
   expect(screen.getByText("Round Banked!")).toBeInTheDocument();
+  expect(screen.getByText("You banked your pot after a correct placement.")).toBeInTheDocument();
   expect(screen.getByText(/Score 20/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Next Round!" }));
 
@@ -144,6 +146,9 @@ test("banks the pot and keeps banked score after a later bust", () => {
   insertAfter("Event B", "Event C");
 
   expect(screen.getByText("Game Over!")).toBeInTheDocument();
+  expect(screen.getByText("Reversed")).toBeInTheDocument();
+  expect(screen.getByText("Correct", { exact: true })).toBeInTheDocument();
+  expect(screen.getByText("Place Event B (1200) between Event A (1000) and Event C (1400) to put the timeline in year order.")).toBeInTheDocument();
   expect(screen.getByText("Final Score: 20")).toBeInTheDocument();
   expect(screen.getByText("Unbanked pot lost: 20")).toBeInTheDocument();
 });
