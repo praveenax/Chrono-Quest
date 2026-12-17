@@ -1,11 +1,16 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 function useGameTimer(onTimeUp) {
   const [timeLeft, setTimeLeft] = useState(null);
+  const onTimeUpRef = useRef(onTimeUp);
+
+  useEffect(() => {
+    onTimeUpRef.current = onTimeUp;
+  }, [onTimeUp]);
 
   useEffect(() => {
     if (timeLeft === 0) {
-      onTimeUp();
+      onTimeUpRef.current();
       return;
     }
 
@@ -24,7 +29,7 @@ function useGameTimer(onTimeUp) {
     }, 1000);
 
     return () => clearTimeout(timeoutId);
-  }, [onTimeUp, timeLeft]);
+  }, [timeLeft]);
 
   const startTimer = useCallback((seconds) => {
     setTimeLeft(seconds);

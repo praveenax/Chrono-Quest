@@ -171,6 +171,7 @@
 
 .hudPill,
 #score,
+#pot,
 #highScore,
 #time {
   display: inline-flex;
@@ -192,6 +193,12 @@
 #highScore {
   border-color: rgba(230, 183, 94, 0.32);
   color: var(--gold-soft);
+}
+
+#pot {
+  border-color: rgba(230, 183, 94, 0.52);
+  background: rgba(230, 183, 94, 0.13);
+  color: #ffe2a4;
 }
 
 #time {
@@ -435,6 +442,91 @@
   letter-spacing: 0.14em;
   text-align: center;
   text-transform: uppercase;
+}
+
+.decisionPanel {
+  width: min(560px, 100%);
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #fffaf0 0%, #f0e2c7 100%);
+  color: var(--paper-ink);
+  text-align: center;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38);
+}
+
+.decisionEyebrow {
+  color: #a26516;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.decisionTitle {
+  margin-top: 6px;
+  color: #1c302d;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 35px);
+  line-height: 1.12;
+}
+
+.decisionText {
+  max-width: 460px;
+  margin: 10px auto 19px;
+  color: #4d4d42;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.decisionActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.bankBtn,
+.riskBtn {
+  min-width: 150px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.bankBtn {
+  border: 0;
+  background: linear-gradient(135deg, #1e9c8e 0%, #0d7169 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(14, 113, 105, 0.28);
+}
+
+.bankBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(14, 113, 105, 0.36);
+}
+
+.riskBtn {
+  border: 2px solid #c8892c;
+  background: #fff2d4;
+  color: #6e430a;
+}
+
+.riskBtn:hover {
+  background: #f0b64d;
+  color: #2a1805;
+  transform: translateY(-2px);
 }
 
 #timeline {
@@ -795,6 +887,14 @@
   font-weight: 800;
 }
 
+.bustMessage {
+  margin-top: 7px;
+  color: #ad3f3f;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+}
+
 .newHighScore {
   display: inline-block;
   margin-top: 9px;
@@ -1040,6 +1140,7 @@
 
   .hudPill,
   #score,
+  #pot,
   #highScore,
   #time,
   .modeToggleBtn {
@@ -1077,6 +1178,25 @@
   #topRow {
     min-height: 304px;
     border-radius: 19px;
+  }
+
+  .decisionPanel {
+    padding: 18px 15px;
+    border-radius: 18px;
+  }
+
+  .decisionText {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  .decisionActions {
+    flex-direction: column;
+  }
+
+  .bankBtn,
+  .riskBtn {
+    width: 100%;
   }
 
   #drawCards {

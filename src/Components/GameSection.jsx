@@ -3,11 +3,31 @@ import cards from "../cards.json";
 import TopSection from "./TopSection";
 import CentralCard from "./CentralCard";
 import Timeline from "./Timeline";
-import useRoundScoring from "./hooks/useRoundScoring";
+import useRoundScoring, { POINTS_PER_STEP } from "./hooks/useRoundScoring";
 import useGameTimer from "./hooks/useGameTimer";
-import useTimelineState from "./hooks/useTimelineState";
+import useTimelineState, { TIMELINE_SLOTS } from "./hooks/useTimelineState";
 import { validateAndNormalizeCards } from "../utils/cardValidation";
 import { getHighScore, saveHighScore } from "../utils/localStorage";
+
+const isPlacementCorrect = (timeline, position) => {
+  const card = timeline[position];
+  if (!card?.time) {
+    return false;
+  }
+
+  const year = Number(card.time.year);
+  if (!Number.isFinite(year)) {
+    return false;
+  }
+
+  const previousCard = timeline[position - 1];
+  const nextCard = timeline[position + 1];
+  const previousOk =
+    !previousCard?.time || Number(previousCard.time.year) <= year;
+  const nextOk = !nextCard?.time || year <= Number(nextCard.time.year);
+
+  return previousOk && nextOk;
+};
 
 function GameSection({ gameover, setGameover }) {
   const [showHelp, setShowHelp] = useState(
@@ -15,23 +35,40 @@ function GameSection({ gameover, setGameover }) {
   );
   const [isTimedMode, setIsTimedMode] = useState(true);
   const [highScore, setHighScore] = useState(() => getHighScore());
+  const [awaitingDecision, setAwaitingDecision] = useState(false);
 
   const playableCards = useMemo(() => validateAndNormalizeCards(cards), []);
-  const { score, currscore, endRound, beginRound, resetForRetry } =
-    useRoundScoring(setGameover);
-  const { timeLeft, startTimer, stopTimer } = useGameTimer(() =>
-    endRound(tArr, stopTimer),
-  );
+  const {
+    score,
+    pot,
+    correctCount,
+    currscore,
+    lostPot,
+    roundOutcome,
+    registerCorrectPlacement,
+    bankPot,
+    bustRound,
+    beginRound,
+    resetForRetry,
+  } = useRoundScoring(setGameover);
+
   const {
     count,
     tArr,
     displayCard,
     startRound,
     insertCurrentCard,
+    drawNextCard,
     resetTimeline,
   } = useTimelineState(playableCards);
 
+  const { timeLeft, startTimer, stopTimer } = useGameTimer(() => {
+    setAwaitingDecision(false);
+    bustRound(stopTimer);
+  });
+
   const isGameActive = count > 0 && !gameover;
+  const nextGain = POINTS_PER_STEP * (correctCount + 1);
 
   useEffect(() => {
     if (gameover && score > highScore) {
@@ -41,6 +78,7 @@ function GameSection({ gameover, setGameover }) {
   }, [gameover, score, highScore]);
 
   const startGame = () => {
+    setAwaitingDecision(false);
     beginRound();
     startRound();
     if (isTimedMode) {
@@ -49,29 +87,69 @@ function GameSection({ gameover, setGameover }) {
   };
 
   const onInsert = (gapIndex) => {
-    if (!displayCard?.title || gameover) {
+    if (!displayCard?.title || gameover || awaitingDecision) {
       return;
     }
 
-    const { nextTimeline, complete } = insertCurrentCard(gapIndex);
+    const insertion = insertCurrentCard(gapIndex);
+    if (!insertion) {
+      return;
+    }
 
-    if (complete) {
-      endRound(nextTimeline, stopTimer);
+    const { nextTimeline, placedAt } = insertion;
+
+    if (!isPlacementCorrect(nextTimeline, placedAt)) {
+      setAwaitingDecision(false);
+      bustRound(stopTimer);
+      return;
+    }
+
+    registerCorrectPlacement();
+
+    if (nextTimeline.length >= TIMELINE_SLOTS) {
+      setAwaitingDecision(false);
+      bankPot(stopTimer, "perfect");
+      return;
+    }
+
+    setAwaitingDecision(true);
+  };
+
+  const onBank = () => {
+    if (!awaitingDecision) {
+      return;
+    }
+
+    setAwaitingDecision(false);
+    bankPot(stopTimer, "banked");
+  };
+
+  const onRisk = () => {
+    if (!awaitingDecision) {
+      return;
+    }
+
+    const { hasNext } = drawNextCard();
+    setAwaitingDecision(false);
+
+    if (!hasNext) {
+      bankPot(stopTimer, "banked");
     }
   };
 
   const hideHelp = () => {
-    setShowHelp((s) => !s);
+    setShowHelp((visible) => !visible);
   };
 
   return (
     <div id="gamesection" className="flex w_100">
       <TopSection
         score={score}
+        pot={pot}
         highScore={highScore}
         time={timeLeft}
         isTimedMode={isTimedMode}
-        onModeToggle={() => setIsTimedMode((m) => !m)}
+        onModeToggle={() => setIsTimedMode((mode) => !mode)}
         isGameActive={isGameActive}
       />
 
@@ -97,10 +175,10 @@ function GameSection({ gameover, setGameover }) {
           {showHelp && (
             <ol className="rulesList">
               <li>The first event anchors your timeline.</li>
-              <li>Choose a gap to insert the current event before, between, or after placed events.</li>
-              <li>Place all five events to complete the round.</li>
-              <li>Earn points for every pair in chronological order.</li>
-              <li>Dates are revealed when the round ends.</li>
+              <li>Choose a gap to insert the current event in date order.</li>
+              <li>Correct cards add 20, 40, 60, then 80 points to your pot.</li>
+              <li>After each correct card, bank the pot or risk it for the next card.</li>
+              <li>A wrong insertion or timeout loses the unbanked pot. Banked score stays safe.</li>
             </ol>
           )}
         </aside>
@@ -120,13 +198,45 @@ function GameSection({ gameover, setGameover }) {
 
             {count !== 0 && (
               <div id="displayCard">
-                <div className="cardoutline">
-                  {displayCard && displayCard.title !== "" && (
-                    <CentralCard
-                      data={displayCard}
-                    />
-                  )}
-                </div>
+                {awaitingDecision ? (
+                  <div
+                    className="decisionPanel"
+                    role="group"
+                    aria-labelledby="decisionTitle"
+                  >
+                    <div className="decisionEyebrow">Correct placement</div>
+                    <div id="decisionTitle" className="decisionTitle">
+                      Bank {pot} or risk it?
+                    </div>
+                    <p className="decisionText">
+                      Banking secures {pot} points and ends this round. Risking
+                      draws another event: a correct call adds {nextGain} more,
+                      while a mistake or timeout loses the {pot} in your pot.
+                    </p>
+                    <div className="decisionActions">
+                      <button
+                        type="button"
+                        className="bankBtn"
+                        onClick={onBank}
+                      >
+                        Bank {pot}
+                      </button>
+                      <button
+                        type="button"
+                        className="riskBtn"
+                        onClick={onRisk}
+                      >
+                        Risk It · +{nextGain}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  displayCard?.title && (
+                    <div className="cardoutline">
+                      <CentralCard data={displayCard} />
+                    </div>
+                  )
+                )}
               </div>
             )}
           </div>
@@ -137,29 +247,58 @@ function GameSection({ gameover, setGameover }) {
         tArr={tArr}
         onInsert={onInsert}
         activeCard={displayCard}
-        canInsert={isGameActive && Boolean(displayCard?.title)}
+        canInsert={
+          isGameActive && !awaitingDecision && Boolean(displayCard?.title)
+        }
         isStatic={false}
       />
-      {gameover && (
+
+      {gameover && roundOutcome && (
         <div
           className="gameoverModalCover"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modalTitle"
         >
-          {currscore > 0 && (
+          {roundOutcome === "busted" ? (
             <div className="gameoverModal">
               <div id="modalTitle" className="modalHeading">
-                End of Round!
+                Game Over!
               </div>
-              <Timeline
-                tArr={tArr}
-                isStatic={true}
-              />
+              <Timeline tArr={tArr} isStatic={true} />
+              <div className="gameoverModalScore">
+                Final Score: {score}
+                <div className="bustMessage">
+                  {lostPot > 0
+                    ? `Unbanked pot lost: ${lostPot}`
+                    : "No points were banked this round."}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="nextRound"
+                onClick={() => {
+                  setGameover(false);
+                  resetForRetry();
+                  resetTimeline();
+                  stopTimer();
+                }}
+              >
+                Play Again!
+              </button>
+            </div>
+          ) : (
+            <div className="gameoverModal">
+              <div id="modalTitle" className="modalHeading">
+                {roundOutcome === "perfect"
+                  ? "Perfect Timeline!"
+                  : "Round Banked!"}
+              </div>
+              <Timeline tArr={tArr} isStatic={true} />
               <div className="gameoverModalScore">
                 Score {score}
                 <div className="gameoverModalScoreHelp">
-                  (+{currscore} this round)
+                  +{currscore} banked this round
                 </div>
                 {score > 0 && score >= highScore && (
                   <div className="newHighScore">🏆 New High Score!</div>
@@ -174,31 +313,6 @@ function GameSection({ gameover, setGameover }) {
                 }}
               >
                 Next Round!
-              </button>
-            </div>
-          )}
-
-          {currscore === 0 && (
-            <div className="gameoverModal">
-              <div id="modalTitle" className="modalHeading">
-                Game Over!
-              </div>
-              <Timeline
-                tArr={tArr}
-                isStatic={true}
-              />
-              <div className="gameoverModalScore">Final Score: {score}</div>
-              <button
-                type="button"
-                className="nextRound"
-                onClick={() => {
-                  setGameover(false);
-                  resetForRetry();
-                  resetTimeline();
-                  stopTimer();
-                }}
-              >
-                Play Again!
               </button>
             </div>
           )}

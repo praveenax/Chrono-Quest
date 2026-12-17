@@ -38,23 +38,34 @@ function useTimelineState(cards) {
   const insertCurrentCard = useCallback(
     (gapIndex) => {
       if (!displayCard?.title) {
-        return { nextTimeline: tArr, complete: false, placedAt: -1 };
+        return null;
       }
 
       const safeGap = Math.max(0, Math.min(gapIndex, tArr.length));
       const nextTimeline = [...tArr];
       nextTimeline.splice(safeGap, 0, displayCard);
       setTArr(nextTimeline);
+      setDisplayCard(makeEmptyCard());
 
-      const nextCard = shuffledCards[count];
-      const complete = nextTimeline.length >= TIMELINE_SLOTS || !nextCard;
-      setDisplayCard(complete ? makeEmptyCard() : nextCard);
-      setCount((previous) => previous + 1);
-
-      return { nextTimeline, complete, placedAt: safeGap };
+      return { nextTimeline, placedAt: safeGap, insertedCard: displayCard };
     },
-    [count, displayCard, shuffledCards, tArr],
+    [displayCard, tArr],
   );
+
+  const drawNextCard = useCallback(() => {
+    if (tArr.length >= TIMELINE_SLOTS) {
+      return { hasNext: false };
+    }
+
+    const nextCard = shuffledCards[count];
+    if (!nextCard) {
+      return { hasNext: false };
+    }
+
+    setDisplayCard(nextCard);
+    setCount((previous) => previous + 1);
+    return { hasNext: true, card: nextCard };
+  }, [count, shuffledCards, tArr.length]);
 
   return {
     count,
@@ -62,9 +73,10 @@ function useTimelineState(cards) {
     displayCard,
     startRound,
     insertCurrentCard,
+    drawNextCard,
     resetTimeline,
   };
 }
 
-export { makeEmptyCard };
+export { makeEmptyCard, TIMELINE_SLOTS };
 export default useTimelineState;

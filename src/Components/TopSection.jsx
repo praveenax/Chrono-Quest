@@ -1,5 +1,6 @@
 function TopSection({
   score,
+  pot,
   highScore,
   time,
   isTimedMode,
@@ -17,6 +18,11 @@ function TopSection({
         <div id="score" className="hudPill" aria-live="polite">
           Score: {score}
         </div>
+        {pot > 0 && (
+          <div id="pot" className="hudPill" aria-live="polite">
+            Pot: {pot}
+          </div>
+        )}
         {highScore > 0 && (
           <div
             id="highScore"

@@ -10,14 +10,14 @@ vi.mock("./cards.json", () => ({
       time: { year: 1000, ad: true, month: 1, day: 1, display: "1000" },
     },
     {
-      title: "Event B",
-      image: "https://example.com/b.jpg",
-      time: { year: 1200, ad: true, month: 1, day: 1, display: "1200" },
-    },
-    {
       title: "Event C",
       image: "https://example.com/c.jpg",
       time: { year: 1400, ad: true, month: 1, day: 1, display: "1400" },
+    },
+    {
+      title: "Event B",
+      image: "https://example.com/b.jpg",
+      time: { year: 1200, ad: true, month: 1, day: 1, display: "1200" },
     },
     {
       title: "Event D",
@@ -53,6 +53,18 @@ const insertAfter = (cardTitle, anchorTitle) => {
   );
 };
 
+const insertBetween = (cardTitle, beforeTitle, afterTitle) => {
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: `Insert "${cardTitle}" between "${beforeTitle}" and "${afterTitle}"`,
+    }),
+  );
+};
+
+const riskIt = () => {
+  fireEvent.click(screen.getByRole("button", { name: /^Risk It/ }));
+};
+
 test("renders game title and start button", () => {
   render(<App />);
   openGame();
@@ -60,19 +72,23 @@ test("renders game title and start button", () => {
   expect(screen.getByText("Start Game!")).toBeInTheDocument();
 });
 
-test("completes one round and shows score", async () => {
+test("risks through a perfect round and banks the full pot", async () => {
   render(<App />);
   openGame();
 
   fireEvent.click(screen.getByText("Start Game!"));
 
-  insertAfter("Event B", "Event A");
-  insertAfter("Event C", "Event B");
+  insertAfter("Event C", "Event A");
+  riskIt();
+  insertBetween("Event B", "Event A", "Event C");
+  riskIt();
   insertAfter("Event D", "Event C");
+  riskIt();
   insertAfter("Event E", "Event D");
 
-  expect(await screen.findByText("End of Round!")).toBeInTheDocument();
-  expect(screen.getByText(/Score 80/)).toBeInTheDocument();
+  expect(await screen.findByText("Perfect Timeline!")).toBeInTheDocument();
+  expect(screen.getByText(/Score 200/)).toBeInTheDocument();
+  expect(screen.getByText("+200 banked this round")).toBeInTheDocument();
 });
 
 test("inserts the active event into a chosen gap between timeline cards", () => {
@@ -80,18 +96,37 @@ test("inserts the active event into a chosen gap between timeline cards", () => 
   openGame();
   fireEvent.click(screen.getByText("Start Game!"));
 
-  insertAfter("Event B", "Event A");
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: 'Insert "Event C" between "Event A" and "Event B"',
-    }),
-  );
+  insertAfter("Event C", "Event A");
+  riskIt();
+  insertBetween("Event B", "Event A", "Event C");
 
   const timelineTitles = Array.from(
     document.querySelectorAll("#timeline .timelineItem .tlText"),
   ).map((element) => element.textContent);
 
-  expect(timelineTitles).toEqual(["Event A", "Event C", "Event B"]);
+  expect(timelineTitles).toEqual(["Event A", "Event B", "Event C"]);
+  expect(screen.getByRole("button", { name: "Bank 60" })).toBeInTheDocument();
+});
+
+test("banks the pot and keeps banked score after a later bust", () => {
+  render(<App />);
+  openGame();
+  fireEvent.click(screen.getByText("Start Game!"));
+
+  insertAfter("Event C", "Event A");
+  fireEvent.click(screen.getByRole("button", { name: "Bank 20" }));
+
+  expect(screen.getByText("Round Banked!")).toBeInTheDocument();
+  expect(screen.getByText(/Score 20/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Next Round!" }));
+
+  insertAfter("Event C", "Event A");
+  riskIt();
+  insertAfter("Event B", "Event C");
+
+  expect(screen.getByText("Game Over!")).toBeInTheDocument();
+  expect(screen.getByText("Final Score: 20")).toBeInTheDocument();
+  expect(screen.getByText("Unbanked pot lost: 20")).toBeInTheDocument();
 });
 
 test("switches between the game and card preview", () => {
