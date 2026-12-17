@@ -40,6 +40,7 @@
 }
 
 .appModeBar {
+  flex-wrap: wrap;
   position: relative;
   z-index: 20;
   display: flex;
@@ -82,6 +83,10 @@
   letter-spacing: 0.025em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.musicToggle {
+  margin-left: auto;
 }
 
 .previewToggle {

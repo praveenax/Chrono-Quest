@@ -1,6 +1,25 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
+
+beforeEach(() => {
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+});
+
+test("cycles both music tracks on the same player across view changes", () => {
+  const { container } = render(<App />);
+  const audio = container.querySelector("audio");
+  fireEvent.click(screen.getByRole("button", { name: "Back To Game" }));
+  expect(audio.play).toHaveBeenCalled();
+  expect(audio.src).toMatch(/bgm1\.mp3$/);
+  fireEvent.ended(audio);
+  expect(audio.src).toMatch(/bgm2\.mp3$/);
+  fireEvent.click(screen.getByRole("button", { name: "Open Preview Section" }));
+  expect(container.querySelector("audio")).toBe(audio);
+  expect(audio.src).toMatch(/bgm2\.mp3$/);
+  fireEvent.ended(audio);
+  expect(audio.src).toMatch(/bgm1\.mp3$/);
+});
 
 vi.mock("./cards.json", () => ({
   default: [
