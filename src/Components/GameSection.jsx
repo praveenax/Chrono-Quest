@@ -265,7 +265,6 @@ function GameSection({ gameover, setGameover }) {
               <div id="modalTitle" className="modalHeading">
                 Game Over!
               </div>
-              <Timeline tArr={tArr} isStatic={true} />
               <div className="gameoverModalScore">
                 Final Score: {score}
                 <div className="bustMessage">
@@ -286,6 +285,7 @@ function GameSection({ gameover, setGameover }) {
               >
                 Play Again!
               </button>
+              <Timeline tArr={tArr} isStatic={true} />
             </div>
           ) : (
             <div className="gameoverModal">
@@ -294,7 +294,6 @@ function GameSection({ gameover, setGameover }) {
                   ? "Perfect Timeline!"
                   : "Round Banked!"}
               </div>
-              <Timeline tArr={tArr} isStatic={true} />
               <div className="gameoverModalScore">
                 Score {score}
                 <div className="gameoverModalScoreHelp">
@@ -314,6 +313,7 @@ function GameSection({ gameover, setGameover }) {
               >
                 Next Round!
               </button>
+              <Timeline tArr={tArr} isStatic={true} />
             </div>
           )}
         </div>

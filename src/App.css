@@ -242,7 +242,8 @@
 
 .gameStage {
   display: grid;
-  grid-template-columns: minmax(230px, 292px) minmax(0, 1fr);
+  flex: 1;
+  grid-template-columns: 1fr minmax(380px, 2fr) 1fr;
   gap: clamp(18px, 3vw, 40px);
   align-items: stretch;
   width: 100%;
@@ -1087,7 +1088,8 @@
 
 @media (max-width: 900px) {
   .gameStage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     gap: 16px;
     padding: 16px;
   }
