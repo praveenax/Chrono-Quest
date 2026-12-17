@@ -1,31 +1,23 @@
 import { useCallback, useState } from "react";
 import _ from "lodash";
 
+const TIMELINE_SLOTS = 5;
+
 const makeEmptyCard = () => ({
   title: "",
   image: "",
   timestamp: 0,
 });
 
-const makeEmptyTimeline = () => [
-  makeEmptyCard(),
-  makeEmptyCard(),
-  makeEmptyCard(),
-  makeEmptyCard(),
-  makeEmptyCard(),
-];
-
 function useTimelineState(cards) {
   const [count, setCount] = useState(0);
-  const [emptyTL, setEmptyTL] = useState(0);
-  const [tArr, setTArr] = useState(makeEmptyTimeline());
+  const [tArr, setTArr] = useState([]);
   const [displayCard, setDisplayCard] = useState(makeEmptyCard());
   const [shuffledCards, setShuffled] = useState([]);
 
   const resetTimeline = useCallback(() => {
     setCount(0);
-    setEmptyTL(0);
-    setTArr(makeEmptyTimeline());
+    setTArr([]);
     setDisplayCard(makeEmptyCard());
     setShuffled([]);
   }, []);
@@ -38,52 +30,41 @@ function useTimelineState(cards) {
 
     const randCards = _.shuffle(cards);
     setShuffled(randCards);
-    setCount(1);
-    setEmptyTL(0);
-    setTArr(makeEmptyTimeline());
-    setDisplayCard(randCards[0] || makeEmptyCard());
+    setTArr([randCards[0]]);
+    setDisplayCard(randCards[1] || makeEmptyCard());
+    setCount(randCards[1] ? 2 : 1);
   }, [cards, resetTimeline]);
 
-  const selectCurrentCard = useCallback(() => {
-    const nextTimeline = [...tArr];
-    nextTimeline[emptyTL] = displayCard;
-    setTArr(nextTimeline);
+  const insertCurrentCard = useCallback(
+    (gapIndex) => {
+      if (!displayCard?.title) {
+        return { nextTimeline: tArr, complete: false, placedAt: -1 };
+      }
 
-    const nextEmpty = nextTimeline.findIndex((entry) => entry.title === "");
-    if (nextEmpty === -1) {
-      return { nextTimeline, filled: true };
-    }
+      const safeGap = Math.max(0, Math.min(gapIndex, tArr.length));
+      const nextTimeline = [...tArr];
+      nextTimeline.splice(safeGap, 0, displayCard);
+      setTArr(nextTimeline);
 
-    setEmptyTL(nextEmpty);
-    setDisplayCard(shuffledCards[count] || makeEmptyCard());
-    setCount((prevCount) => prevCount + 1);
-    return { nextTimeline, filled: false };
-  }, [count, displayCard, emptyTL, shuffledCards, tArr]);
+      const nextCard = shuffledCards[count];
+      const complete = nextTimeline.length >= TIMELINE_SLOTS || !nextCard;
+      setDisplayCard(complete ? makeEmptyCard() : nextCard);
+      setCount((previous) => previous + 1);
 
-  const moveTo = useCallback(
-    (startPosition, data) => {
-      setTArr((prevTimeline) => {
-        const nextTimeline = [...prevTimeline];
-        nextTimeline[emptyTL] = data;
-        nextTimeline[startPosition] = makeEmptyCard();
-        return nextTimeline;
-      });
-      setEmptyTL(startPosition);
+      return { nextTimeline, complete, placedAt: safeGap };
     },
-    [emptyTL],
+    [count, displayCard, shuffledCards, tArr],
   );
 
   return {
     count,
-    emptyTL,
     tArr,
     displayCard,
     startRound,
-    selectCurrentCard,
-    moveTo,
+    insertCurrentCard,
     resetTimeline,
   };
 }
 
-export { makeEmptyCard, makeEmptyTimeline };
+export { makeEmptyCard };
 export default useTimelineState;

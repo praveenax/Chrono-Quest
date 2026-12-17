@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import cards from "../cards.json";
 import TopSection from "./TopSection";
 import CentralCard from "./CentralCard";
@@ -9,28 +9,12 @@ import useTimelineState from "./hooks/useTimelineState";
 import { validateAndNormalizeCards } from "../utils/cardValidation";
 import { getHighScore, saveHighScore } from "../utils/localStorage";
 
-const checkPlacement = (timeline, position) => {
-  const card = timeline[position];
-  if (!card?.time) return null;
-  const year = Number(card.time.year);
-  const prevCard = [...timeline.slice(0, position)]
-    .reverse()
-    .find((c) => c.title !== "");
-  const nextCard = timeline.slice(position + 1).find((c) => c.title !== "");
-  const prevOk = !prevCard?.time || Number(prevCard.time.year) <= year;
-  const nextOk = !nextCard?.time || Number(nextCard.time.year) >= year;
-  return prevOk && nextOk ? "correct" : "wrong";
-};
-
 function GameSection({ gameover, setGameover }) {
   const [showHelp, setShowHelp] = useState(
     () => typeof window === "undefined" || window.innerWidth > 640,
   );
   const [isTimedMode, setIsTimedMode] = useState(true);
   const [highScore, setHighScore] = useState(() => getHighScore());
-  const [placementKey, setPlacementKey] = useState(0);
-  const [lastPlacement, setLastPlacement] = useState(null);
-  const flashRef = useRef(null);
 
   const playableCards = useMemo(() => validateAndNormalizeCards(cards), []);
   const { score, currscore, endRound, beginRound, resetForRetry } =
@@ -40,12 +24,10 @@ function GameSection({ gameover, setGameover }) {
   );
   const {
     count,
-    emptyTL,
     tArr,
     displayCard,
     startRound,
-    selectCurrentCard,
-    moveTo,
+    insertCurrentCard,
     resetTimeline,
   } = useTimelineState(playableCards);
 
@@ -58,12 +40,6 @@ function GameSection({ gameover, setGameover }) {
     }
   }, [gameover, score, highScore]);
 
-  useEffect(() => {
-    return () => {
-      if (flashRef.current) clearTimeout(flashRef.current);
-    };
-  }, []);
-
   const startGame = () => {
     beginRound();
     startRound();
@@ -72,22 +48,14 @@ function GameSection({ gameover, setGameover }) {
     }
   };
 
-  const onSelect = () => {
-    if (!displayCard?.title) {
+  const onInsert = (gapIndex) => {
+    if (!displayCard?.title || gameover) {
       return;
     }
 
-    const placedAt = emptyTL;
-    const { nextTimeline, filled } = selectCurrentCard();
+    const { nextTimeline, complete } = insertCurrentCard(gapIndex);
 
-    const result = checkPlacement(nextTimeline, placedAt);
-    setLastPlacement(result);
-    setPlacementKey((k) => k + 1);
-
-    if (flashRef.current) clearTimeout(flashRef.current);
-    flashRef.current = setTimeout(() => setLastPlacement(null), 700);
-
-    if (filled) {
+    if (complete) {
       endRound(nextTimeline, stopTimer);
     }
   };
@@ -128,9 +96,9 @@ function GameSection({ gameover, setGameover }) {
           </button>
           {showHelp && (
             <ol className="rulesList">
-              <li>Click a card to place it on the timeline.</li>
-              <li>Click a placed card to swap it with the empty slot.</li>
-              <li>Fill all five slots to complete the round.</li>
+              <li>The first event anchors your timeline.</li>
+              <li>Choose a gap to insert the current event before, between, or after placed events.</li>
+              <li>Place all five events to complete the round.</li>
               <li>Earn points for every pair in chronological order.</li>
               <li>Dates are revealed when the round ends.</li>
             </ol>
@@ -156,9 +124,6 @@ function GameSection({ gameover, setGameover }) {
                   {displayCard && displayCard.title !== "" && (
                     <CentralCard
                       data={displayCard}
-                      onSelect={onSelect}
-                      flashKey={placementKey}
-                      flashResult={lastPlacement}
                     />
                   )}
                 </div>
@@ -170,9 +135,9 @@ function GameSection({ gameover, setGameover }) {
 
       <Timeline
         tArr={tArr}
-        moveTo={moveTo}
-        emptyTL={emptyTL}
-        count={count}
+        onInsert={onInsert}
+        activeCard={displayCard}
+        canInsert={isGameActive && Boolean(displayCard?.title)}
         isStatic={false}
       />
       {gameover && (
@@ -189,8 +154,6 @@ function GameSection({ gameover, setGameover }) {
               </div>
               <Timeline
                 tArr={tArr}
-                moveTo={moveTo}
-                emptyTL={emptyTL}
                 isStatic={true}
               />
               <div className="gameoverModalScore">
@@ -222,8 +185,6 @@ function GameSection({ gameover, setGameover }) {
               </div>
               <Timeline
                 tArr={tArr}
-                moveTo={moveTo}
-                emptyTL={emptyTL}
                 isStatic={true}
               />
               <div className="gameoverModalScore">Final Score: {score}</div>

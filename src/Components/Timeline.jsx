@@ -1,8 +1,62 @@
+import { Fragment } from "react";
 import TimelineCard from "./TimelineCard";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"];
 
-function Timeline({ tArr, moveTo, emptyTL, count, isStatic }) {
+const getGapDescription = (timeline, gapIndex, activeTitle) => {
+  if (timeline.length === 0) {
+    return `Insert "${activeTitle}" onto the timeline`;
+  }
+
+  if (gapIndex === 0) {
+    return `Insert "${activeTitle}" before "${timeline[0].title}"`;
+  }
+
+  if (gapIndex === timeline.length) {
+    return `Insert "${activeTitle}" after "${timeline[timeline.length - 1].title}"`;
+  }
+
+  return `Insert "${activeTitle}" between "${timeline[gapIndex - 1].title}" and "${timeline[gapIndex].title}"`;
+};
+
+function Timeline({
+  tArr,
+  onInsert,
+  activeCard,
+  canInsert = false,
+  isStatic = false,
+}) {
+  const activeTitle = activeCard?.title || "";
+
+  const renderGap = (gapIndex) => {
+    if (isStatic || !canInsert || !activeTitle) {
+      return null;
+    }
+
+    const label =
+      gapIndex === 0
+        ? "Before"
+        : gapIndex === tArr.length
+          ? "After"
+          : "Between";
+
+    return (
+      <button
+        type="button"
+        className="gapButton"
+        onClick={() => onInsert(gapIndex)}
+        aria-label={getGapDescription(tArr, gapIndex, activeTitle)}
+      >
+        <span className="gapPlus" aria-hidden="true">
+          +
+        </span>
+        <span className="gapLabel" aria-hidden="true">
+          {label}
+        </span>
+      </button>
+    );
+  };
+
   return (
     <section
       id="timeline"
@@ -13,34 +67,44 @@ function Timeline({ tArr, moveTo, emptyTL, count, isStatic }) {
         <div className="subtitle">Timeline</div>
         {!isStatic && (
           <div className="timelineGuide" aria-hidden="true">
-            <span>Oldest on the left</span>
-            <span className="guideDivider">→</span>
-            <span>Newest on the right</span>
+            {canInsert ? (
+              <>
+                <span>Choose a glowing gap</span>
+                <span className="guideDivider">→</span>
+                <span>Oldest left, newest right</span>
+              </>
+            ) : (
+              <span>Place events from oldest to newest</span>
+            )}
           </div>
         )}
       </div>
       <div id="timeline-wrap">
-        {tArr.map((v, i) => {
-          const isActiveSlot = emptyTL === i && !isStatic;
-          return (
-            <div
-              className={`cardHolder sm_card${isActiveSlot ? " active-slot" : ""}`}
-              key={i}
-            >
-              <div className="ghostnum" aria-hidden="true">
-                {ROMAN_NUMERALS[i] || i + 1}
+        {!isStatic && renderGap(0)}
+
+        {tArr.map((card, index) => (
+          <Fragment key={`${card.title}-${index}`}>
+            <div className="timelineItem">
+              <div className="cardHolder sm_card">
+                <span className="slotNumber" aria-hidden="true">
+                  {ROMAN_NUMERALS[index] || index + 1}
+                </span>
+                <TimelineCard data={card} isStatic={isStatic} />
               </div>
-              <TimelineCard
-                position={i}
-                data={v}
-                moveTo={moveTo}
-                emptyTL={emptyTL}
-                count={count}
-                isStatic={isStatic}
-              />
             </div>
-          );
-        })}
+            {!isStatic && renderGap(index + 1)}
+          </Fragment>
+        ))}
+
+        {!isStatic &&
+          tArr.length === 0 &&
+          ROMAN_NUMERALS.map((numeral) => (
+            <div className="cardHolder empty-slot" key={numeral}>
+              <div className="ghostnum" aria-hidden="true">
+                {numeral}
+              </div>
+            </div>
+          ))}
       </div>
     </section>
   );

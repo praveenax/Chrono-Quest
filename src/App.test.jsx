@@ -45,6 +45,14 @@ const openGame = () => {
   }
 };
 
+const insertAfter = (cardTitle, anchorTitle) => {
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: `Insert "${cardTitle}" after "${anchorTitle}"`,
+    }),
+  );
+};
+
 test("renders game title and start button", () => {
   render(<App />);
   openGame();
@@ -58,13 +66,32 @@ test("completes one round and shows score", async () => {
 
   fireEvent.click(screen.getByText("Start Game!"));
 
-  for (let i = 0; i < 5; i += 1) {
-    const activeCard = document.querySelector("#displayCard .centralCard");
-    fireEvent.click(activeCard);
-  }
+  insertAfter("Event B", "Event A");
+  insertAfter("Event C", "Event B");
+  insertAfter("Event D", "Event C");
+  insertAfter("Event E", "Event D");
 
   expect(await screen.findByText("End of Round!")).toBeInTheDocument();
   expect(screen.getByText(/Score 80/)).toBeInTheDocument();
+});
+
+test("inserts the active event into a chosen gap between timeline cards", () => {
+  render(<App />);
+  openGame();
+  fireEvent.click(screen.getByText("Start Game!"));
+
+  insertAfter("Event B", "Event A");
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: 'Insert "Event C" between "Event A" and "Event B"',
+    }),
+  );
+
+  const timelineTitles = Array.from(
+    document.querySelectorAll("#timeline .timelineItem .tlText"),
+  ).map((element) => element.textContent);
+
+  expect(timelineTitles).toEqual(["Event A", "Event C", "Event B"]);
 });
 
 test("switches between the game and card preview", () => {
