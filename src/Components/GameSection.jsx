@@ -23,7 +23,9 @@ const checkPlacement = (timeline, position) => {
 };
 
 function GameSection({ gameover, setGameover }) {
-  const [showHelp, setShowHelp] = useState(true);
+  const [showHelp, setShowHelp] = useState(
+    () => typeof window === "undefined" || window.innerWidth > 640,
+  );
   const [isTimedMode, setIsTimedMode] = useState(true);
   const [highScore, setHighScore] = useState(() => getHighScore());
   const [placementKey, setPlacementKey] = useState(0);
@@ -105,58 +107,64 @@ function GameSection({ gameover, setGameover }) {
         isGameActive={isGameActive}
       />
 
-      <div id="rules">
-        <div id="ruleTitle">How to Play!</div>
-        <button
-          id="eyeBtn"
-          className="iconBtn"
-          onClick={hideHelp}
-          aria-label={showHelp ? "Hide instructions" : "Show instructions"}
-          aria-expanded={showHelp}
+      <div className="gameStage">
+        <aside
+          id="rules"
+          className={`rulesPanel${showHelp ? "" : " is-collapsed"}`}
         >
-          <i
-            className={`fa ${showHelp ? "fa-eye-slash" : "fa-eye"}`}
-            aria-hidden="true"
-          ></i>
-        </button>
-        {showHelp && (
-          <>
-            1. Click a card to place it on the timeline <br />
-            2. Click a timeline card to swap it with the empty slot
-            <br />
-            3. Fill all 5 slots to complete the round <br />
-            4. Score points for correct chronological order <br />
-            5. Dates are revealed at the end of each round
-          </>
-        )}
-      </div>
-
-      <div id="topRow" className="flex w_100">
-        <div id="drawCards" className="w_100 box_center">
-          {count === 0 && (
-            <button
-              className="start_card"
-              onClick={startGame}
-              aria-label="Start a new game"
-            >
-              Start Game!
-            </button>
+          <div id="ruleTitle">How to Play!</div>
+          <button
+            type="button"
+            id="eyeBtn"
+            className="iconBtn"
+            onClick={hideHelp}
+            aria-label={showHelp ? "Hide instructions" : "Show instructions"}
+            aria-expanded={showHelp}
+          >
+            <i
+              className={`fa ${showHelp ? "fa-eye-slash" : "fa-eye"}`}
+              aria-hidden="true"
+            ></i>
+          </button>
+          {showHelp && (
+            <ol className="rulesList">
+              <li>Click a card to place it on the timeline.</li>
+              <li>Click a placed card to swap it with the empty slot.</li>
+              <li>Fill all five slots to complete the round.</li>
+              <li>Earn points for every pair in chronological order.</li>
+              <li>Dates are revealed when the round ends.</li>
+            </ol>
           )}
+        </aside>
 
-          {count !== 0 && (
-            <div id="displayCard">
-              <div className="cardoutline">
-                {displayCard && displayCard.title !== "" && (
-                  <CentralCard
-                    data={displayCard}
-                    onSelect={onSelect}
-                    flashKey={placementKey}
-                    flashResult={lastPlacement}
-                  />
-                )}
+        <div id="topRow" className="flex w_100">
+          <div id="drawCards" className="w_100 box_center">
+            {count === 0 && (
+              <button
+                type="button"
+                className="start_card"
+                onClick={startGame}
+                aria-label="Start a new game"
+              >
+                Start Game!
+              </button>
+            )}
+
+            {count !== 0 && (
+              <div id="displayCard">
+                <div className="cardoutline">
+                  {displayCard && displayCard.title !== "" && (
+                    <CentralCard
+                      data={displayCard}
+                      onSelect={onSelect}
+                      flashKey={placementKey}
+                      flashResult={lastPlacement}
+                    />
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
 
@@ -195,6 +203,7 @@ function GameSection({ gameover, setGameover }) {
                 )}
               </div>
               <button
+                type="button"
                 className="nextRound"
                 onClick={() => {
                   setGameover(false);
@@ -219,6 +228,7 @@ function GameSection({ gameover, setGameover }) {
               />
               <div className="gameoverModalScore">Final Score: {score}</div>
               <button
+                type="button"
                 className="nextRound"
                 onClick={() => {
                   setGameover(false);

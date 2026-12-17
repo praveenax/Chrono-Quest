@@ -39,7 +39,10 @@ vi.mock("lodash", () => ({
 }));
 
 const openGame = () => {
-  fireEvent.click(screen.getByRole("button", { name: "Back To Game" }));
+  const backButton = screen.queryByRole("button", { name: "Back To Game" });
+  if (backButton) {
+    fireEvent.click(backButton);
+  }
 };
 
 test("renders game title and start button", () => {
@@ -62,4 +65,15 @@ test("completes one round and shows score", async () => {
 
   expect(await screen.findByText("End of Round!")).toBeInTheDocument();
   expect(screen.getByText(/Score 80/)).toBeInTheDocument();
+});
+
+test("switches between the game and card preview", () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole("button", { name: "Open Preview Section" }));
+  expect(screen.getByText("Cards Preview / Data Test")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "Back To Game" }));
+  expect(screen.getByText("Chrono Quest!")).toBeInTheDocument();
+  expect(screen.getByText("Start Game!")).toBeInTheDocument();
 });

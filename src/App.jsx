@@ -5,18 +5,26 @@ import PreviewSection from "./Components/PreviewSection";
 
 function App() {
   const [gameover, setGameover] = useState(false);
-  const [showPreview, setShowPreview] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
 
   return (
     <div className="App flex appRoot">
-      <div className="appModeBar">
+      <header className="appModeBar">
+        <div className="appBrand">
+          <span className="brandMark" aria-hidden="true">
+            CQ
+          </span>
+          <span className="brandText">Chrono Quest</span>
+        </div>
         <button
-          className="modeToggleBtn"
+          type="button"
+          className="previewToggle"
           onClick={() => setShowPreview((prev) => !prev)}
+          aria-pressed={showPreview}
         >
           {showPreview ? "Back To Game" : "Open Preview Section"}
         </button>
-      </div>
+      </header>
 
       {showPreview ? (
         <PreviewSection />

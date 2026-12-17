@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Historical event image placeholder</title>
+  <desc id="desc">An hourglass illustration used when an event image is unavailable.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe1c3" />
+      <stop offset="1" stop-color="#d3bd93" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="52%">
+      <stop offset="0" stop-color="#fff3cf" stop-opacity=".9" />
+      <stop offset="1" stop-color="#fff3cf" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#paper)" />
+  <rect width="640" height="480" fill="url(#glow)" />
+  <circle cx="320" cy="216" r="116" fill="none" stroke="#a47a37" stroke-width="3" stroke-dasharray="8 12" opacity=".55" />
+  <g fill="none" stroke="#5f451f" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+    <path d="M264 118h112M264 314h112" />
+    <path d="M279 118c0 57 41 74 41 98s-41 41-41 98M361 118c0 57-41 74-41 98s41 41 41 98" />
+  </g>
+  <path d="M291 136h58c-3 27-22 45-29 60-8-15-26-33-29-60Z" fill="#d8a446" />
+  <path d="M286 295c12-35 56-35 68 0Z" fill="#d8a446" />
+  <text x="320" y="386" text-anchor="middle" fill="#60451e" font-family="Georgia, serif" font-size="25" letter-spacing="5">HISTORICAL EVENT</text>
+</svg>

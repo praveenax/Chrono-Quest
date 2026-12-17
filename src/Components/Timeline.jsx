@@ -1,44 +1,25 @@
 import TimelineCard from "./TimelineCard";
 
-function Timeline({ tArr, moveTo, emptyTL, count, isStatic }) {
-  const getNum = (num) => {
-    let str = "";
-    switch (num) {
-      case 0:
-        str = "I";
-        break;
-      case 1:
-        str = "II";
-        break;
-      case 2:
-        str = "III";
-        break;
-      case 3:
-        str = "IV";
-        break;
-      case 4:
-        str = "V";
-        break;
-      default:
-        break;
-    }
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"];
 
-    return str;
-  };
+function Timeline({ tArr, moveTo, emptyTL, count, isStatic }) {
   return (
-    <div id="timeline" className="flex w_100">
-      <div className="subtitle">Timeline</div>
-      <div id="timeline-wrap" className="flex w_100">
+    <section
+      id="timeline"
+      className={isStatic ? "timelineStatic" : ""}
+      aria-label="Chronology timeline"
+    >
+      <div className="timelineHeader">
+        <div className="subtitle">Timeline</div>
         {!isStatic && (
           <div className="timelineGuide" aria-hidden="true">
-            <div className="guideLabel">Place cards left to right</div>
-            <div className="guideTrack">
-              <div className="guidePulse" />
-              <div className="guideArrow">&gt;&gt;&gt;</div>
-            </div>
-            <div className="guideHint">Swap cards to rearrange timeline</div>
+            <span>Oldest on the left</span>
+            <span className="guideDivider">→</span>
+            <span>Newest on the right</span>
           </div>
         )}
+      </div>
+      <div id="timeline-wrap">
         {tArr.map((v, i) => {
           const isActiveSlot = emptyTL === i && !isStatic;
           return (
@@ -46,7 +27,9 @@ function Timeline({ tArr, moveTo, emptyTL, count, isStatic }) {
               className={`cardHolder sm_card${isActiveSlot ? " active-slot" : ""}`}
               key={i}
             >
-              <div className="ghostnum">{getNum(i)}</div>
+              <div className="ghostnum" aria-hidden="true">
+                {ROMAN_NUMERALS[i] || i + 1}
+              </div>
               <TimelineCard
                 position={i}
                 data={v}
@@ -59,7 +42,7 @@ function Timeline({ tArr, moveTo, emptyTL, count, isStatic }) {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }
 

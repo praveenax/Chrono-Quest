@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 function CentralCard({ data, onSelect, flashKey, flashResult }) {
   const onImageError = (event) => {
     event.currentTarget.onerror = null;
-    event.currentTarget.src = "/logo192.png";
+    event.currentTarget.src = "./card-placeholder.svg";
   };
 
   const handleKeyDown = (e) => {
@@ -31,7 +31,7 @@ function CentralCard({ data, onSelect, flashKey, flashResult }) {
       onKeyDown={handleKeyDown}
       animate={{ backgroundColor: flashBg }}
       transition={{ duration: 0.6 }}
-      whileHover={{ scale: 1.08, transition: { duration: 0.3 } }}
+      whileHover={{ y: -4, scale: 1.025, transition: { duration: 0.2 } }}
     >
       <img
         className="centralCardImage"
@@ -40,6 +40,7 @@ function CentralCard({ data, onSelect, flashKey, flashResult }) {
         onError={onImageError}
       />
       <div className="centralCardText">{data.title}</div>
+      <div className="cardActionHint">Click to place</div>
     </motion.div>
   );
 }

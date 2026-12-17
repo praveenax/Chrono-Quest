@@ -55,6 +55,7 @@ function PreviewSection() {
         <div className="previewTitle">Cards Preview / Data Test</div>
         <div className="previewStats">
           <span>Total: {cards.length}</span>
+          <span>Showing: {filteredCards.length}</span>
           <span>Valid: {normalizedCards.length}</span>
           <span>Invalid: {invalidCount}</span>
           <span>Broken images: {brokenImageCount}</span>
@@ -70,13 +71,18 @@ function PreviewSection() {
       </div>
 
       <div className="previewGrid">
+        {filteredCards.length === 0 && (
+          <div className="previewEmpty">
+            No cards match “{query}”. Try another title, date, or year.
+          </div>
+        )}
         {filteredCards.map((card, index) => {
           const hasBrokenImage = Boolean(imageFailures[card.title]);
           return (
             <div className="previewCard" key={`${card.title}-${index}`}>
               <div className="previewCardIndex">#{index + 1}</div>
               <img
-                src={hasBrokenImage ? "/logo192.png" : card.image}
+                src={hasBrokenImage ? "./card-placeholder.svg" : card.image}
                 alt={card.title}
                 className="previewImage"
                 onError={() => onImageError(card.title)}

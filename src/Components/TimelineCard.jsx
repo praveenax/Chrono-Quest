@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 function TimelineCard({ position, data, moveTo, emptyTL, count, isStatic }) {
   const onImageError = (event) => {
     event.currentTarget.onerror = null;
-    event.currentTarget.src = "/logo192.png";
+    event.currentTarget.src = "./card-placeholder.svg";
   };
 
   if (data && data.title !== "") {
@@ -29,10 +29,11 @@ function TimelineCard({ position, data, moveTo, emptyTL, count, isStatic }) {
               moveTo(position, data);
             }
           }}
-          whileHover={{
-            scale: 1.25,
-            transition: { duration: 0.5 },
-          }}
+          whileHover={
+            isStatic
+              ? undefined
+              : { y: -4, transition: { duration: 0.18 } }
+          }
         >
           <img
             className="centralCardImage tlImage"
