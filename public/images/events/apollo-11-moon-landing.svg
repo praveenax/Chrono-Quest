@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Apollo 11 mission to Moon</title>
+  <desc id="desc">Abstract historical illustration for Apollo 11 mission to Moon.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17213f"/>
+      <stop offset="1" stop-color="#3a356d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#f2c46f" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#f2c46f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <g stroke="#f2f3ff" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  
+    <circle cx="320" cy="230" r="112" fill="#f2c46f" fill-opacity=".88"/>
+    <circle cx="282" cy="192" r="22" fill="#f2f3ff" fill-opacity=".26"/>
+    <circle cx="356" cy="258" r="31" fill="#f2f3ff" fill-opacity=".2"/>
+    <circle cx="286" cy="286" r="13" fill="#f2f3ff" fill-opacity=".24"/>
+    <path d="M114 330c82-34 132-34 206 0s124 34 206 0" fill="none" stroke="#f2f3ff" stroke-width="8" stroke-linecap="round" opacity=".58"/>
+    <g fill="#f2f3ff"><circle cx="152" cy="132" r="6"/><circle cx="476" cy="120" r="8"/><circle cx="506" cy="190" r="4"/></g>
+  
+  <rect x="20" y="20" width="600" height="440" rx="26" fill="none" stroke="#f2f3ff" stroke-opacity=".34" stroke-width="2"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#f2f3ff" opacity=".82">SPACE RACE</text>
+  <circle cx="580" cy="50" r="7" fill="#f2c46f"/>
+</svg>

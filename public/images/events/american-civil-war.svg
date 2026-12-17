@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">American Civil War begins</title>
+  <desc id="desc">Abstract historical illustration for American Civil War begins.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3c3631"/>
+      <stop offset="1" stop-color="#6d5d50"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#dfa958" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#dfa958" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <g stroke="#f7eedf" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  
+    <circle cx="262" cy="268" r="46" fill="#f7eedf" fill-opacity=".17" stroke="#f7eedf" stroke-width="10"/>
+    <path d="M294 240l160-62 16 36-154 68" fill="#dfa958" fill-opacity=".46" stroke="#f7eedf" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="218" cy="318" r="29" fill="#6d5d50" stroke="#f7eedf" stroke-width="9"/>
+    <circle cx="314" cy="318" r="29" fill="#6d5d50" stroke="#f7eedf" stroke-width="9"/>
+    <path d="M464 144c34 10 54 30 62 58M480 120c42 14 68 42 76 82" fill="none" stroke="#dfa958" stroke-width="9" stroke-linecap="round" opacity=".82"/>
+  
+  <rect x="20" y="20" width="600" height="440" rx="26" fill="none" stroke="#f7eedf" stroke-opacity=".34" stroke-width="2"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#f7eedf" opacity=".82">CONFLICT</text>
+  <circle cx="580" cy="50" r="7" fill="#dfa958"/>
+</svg>

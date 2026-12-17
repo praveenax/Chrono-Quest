@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Sinking of the Titanic</title>
+  <desc id="desc">Abstract historical illustration for Sinking of the Titanic.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17394e"/>
+      <stop offset="1" stop-color="#3c6680"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#efb761" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#efb761" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <g stroke="#f5f3e8" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  
+    <g fill="#f5f3e8" fill-opacity=".16" stroke="#f5f3e8" stroke-width="9" stroke-linejoin="round">
+      <path d="M150 270h332l-58 82H214z"/>
+      <path d="M220 270v-52h58v52M282 270V150h64v120M350 270v-68h58v68M278 150V112h52v38"/>
+    </g>
+    <path d="M310 118V82M310 82l46 12-46 16" fill="#efb761" stroke="#efb761" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M88 366c44-26 84-26 128 0s84 26 128 0 84-26 128 0 84 26 128 0" fill="none" stroke="#efb761" stroke-width="9" stroke-linecap="round"/>
+    <path d="M112 332c34-18 66-18 100 0s66 18 100 0 66-18 100 0 66 18 100 0" fill="none" stroke="#f5f3e8" stroke-width="6" opacity=".42"/>
+  
+  <rect x="20" y="20" width="600" height="440" rx="26" fill="none" stroke="#f5f3e8" stroke-opacity=".34" stroke-width="2"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#f5f3e8" opacity=".82">MARITIME</text>
+  <circle cx="580" cy="50" r="7" fill="#efb761"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Women gain voting rights in the United States</title>
+  <desc id="desc">Abstract historical illustration for Women gain voting rights in the United States.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#213c50"/>
+      <stop offset="1" stop-color="#3a6c86"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#f2c264" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#f2c264" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <g stroke="#fff4dc" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  
+    <path d="M210 210h220v148H210z" fill="#fff4dc" fill-opacity=".16" stroke="#fff4dc" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M258 210v-46h124v46" fill="#f2c264" fill-opacity=".42" stroke="#fff4dc" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M280 164h80" stroke="#fff4dc" stroke-width="7" stroke-linecap="round"/>
+    <path d="M266 284l38 38 78-88" fill="none" stroke="#f2c264" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#f2c264"><circle cx="146" cy="142" r="8"/><circle cx="496" cy="142" r="8"/><circle cx="516" cy="208" r="5"/><circle cx="128" cy="210" r="5"/></g>
+  
+  <rect x="20" y="20" width="600" height="440" rx="26" fill="none" stroke="#fff4dc" stroke-opacity=".34" stroke-width="2"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#fff4dc" opacity=".82">RIGHTS</text>
+  <circle cx="580" cy="50" r="7" fill="#f2c264"/>
+</svg>

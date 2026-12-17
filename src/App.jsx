@@ -5,7 +5,7 @@ import PreviewSection from "./Components/PreviewSection";
 
 function App() {
   const [gameover, setGameover] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
 
   return (
     <div className="App flex appRoot">

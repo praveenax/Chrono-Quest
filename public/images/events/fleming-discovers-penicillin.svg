@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Alexander Fleming discovers penicillin</title>
+  <desc id="desc">Abstract historical illustration for Alexander Fleming discovers penicillin.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#124a4c"/>
+      <stop offset="1" stop-color="#1f7d71"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#f1c15f" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#f1c15f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <g stroke="#f7ffe9" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  
+    <path d="M270 116h100M290 116v84l-86 142c-11 18 2 40 23 40h186c21 0 34-22 23-40l-86-142v-84" fill="#f1c15f" fill-opacity=".17" stroke="#f7ffe9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M232 296h176" stroke="#f1c15f" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="286" cy="262" r="12" fill="#f1c15f"/>
+    <circle cx="338" cy="242" r="9" fill="#f7ffe9"/>
+    <circle cx="372" cy="278" r="7" fill="#f1c15f"/>
+    <path d="M302 104h36" stroke="#f1c15f" stroke-width="10" stroke-linecap="round"/>
+  
+  <rect x="20" y="20" width="600" height="440" rx="26" fill="none" stroke="#f7ffe9" stroke-opacity=".34" stroke-width="2"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#f7ffe9" opacity=".82">MEDICINE</text>
+  <circle cx="580" cy="50" r="7" fill="#f1c15f"/>
+</svg>

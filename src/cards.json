@@ -1,7 +1,7 @@
 [
   {
     "title": "Fall of the Berlin Wall",
-    "image": "https://th.bing.com/th/id/OIP.uno0VIsBgWAkfXQTQ-wqOwHaK0?w=204&h=299&c=7&r=0&o=5&pid=1.7",
+    "image": "./images/events/fall-of-the-berlin-wall.svg",
     "time": {
       "year": 1989,
       "ad": true,
@@ -12,7 +12,7 @@
   },
   {
     "title": "Hubble Space Telescope",
-    "image": "https://i.pinimg.com/736x/41/4c/e2/414ce2488eaef487e3655abd886ce59f--hubble-space-telescope-beautiful.jpg",
+    "image": "./images/events/hubble-space-telescope.svg",
     "time": {
       "year": 1990,
       "ad": true,
@@ -23,7 +23,7 @@
   },
   {
     "title": "Wright Brothers' first successful flight",
-    "image": "https://th.bing.com/th/id/OIP.91YM0DjqOFezMcP05pVC3gHaKY?pid=ImgDet&rs=1",
+    "image": "./images/events/wright-brothers-first-flight.svg",
     "time": {
       "year": 1903,
       "ad": true,
@@ -34,7 +34,7 @@
   },
   {
     "title": "Discovery of the New world by Christopher Columbus",
-    "image": "https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photo/11141971/image/cc207ecf40f94edc4479fa43a8809420",
+    "image": "./images/events/columbus-voyage.svg",
     "time": {
       "year": 1492,
       "ad": true,
@@ -45,7 +45,7 @@
   },
   {
     "title": "The fall of the Roman Empire",
-    "image": "https://th.bing.com/th/id/OIP.EqgbW0MVcq1SmOx0tMls3QHaJ4?pid=ImgDet&rs=1",
+    "image": "./images/events/fall-of-the-roman-empire.svg",
     "time": {
       "year": 476,
       "ad": true,
@@ -56,7 +56,7 @@
   },
   {
     "title": " Terrorist attacks of 9/11",
-    "image": "https://th.bing.com/th/id/OIP.m9PcE3TM5PHzY0hsL2AMGgHaK1?pid=ImgDet&rs=1",
+    "image": "./images/events/september-11-attacks.svg",
     "time": {
       "year": 2001,
       "ad": true,
@@ -67,7 +67,7 @@
   },
   {
     "title": "Sinking of the Titanic",
-    "image": "https://th.bing.com/th/id/OIP.ZIlguXxinBWFU0vDmqGoGQHaKJ?pid=ImgDet&rs=1",
+    "image": "./images/events/sinking-of-the-titanic.svg",
     "time": {
       "year": 1912,
       "ad": true,
@@ -78,7 +78,7 @@
   },
   {
     "title": "Black Death",
-    "image": "https://cdn.history.com/sites/2/2016/10/list-jusitinan-Plaguet03.jpg",
+    "image": "./images/events/black-death.svg",
     "time": {
       "year": 1346,
       "ad": true,
@@ -89,7 +89,7 @@
   },
   {
     "title": "Russian Revolution",
-    "image": "https://s-media-cache-ak0.pinimg.com/736x/9e/59/de/9e59deeb4018344a2e53961cd4309a05.jpg",
+    "image": "./images/events/russian-revolution.svg",
     "time": {
       "year": 1917,
       "ad": true,
@@ -100,7 +100,7 @@
   },
   {
     "title": "first  human spaceflight by Yuri Gagarin",
-    "image": "https://cdn.mos.cms.futurecdn.net/xGAPXe3Ctg9763oTmtESm8.jpg",
+    "image": "./images/events/gagarin-first-spaceflight.svg",
     "time": {
       "year": 1961,
       "ad": true,
@@ -111,7 +111,7 @@
   },
   {
     "title": "Alexander Fleming discovers penicillin",
-    "image": "https://www.sciencehistory.org/sites/default/files/styles/rte_full_width/public/historical_profile/bio-fleming-lab-bmsquibb.jpg?itok=Q8oC_HjC",
+    "image": "./images/events/fleming-discovers-penicillin.svg",
     "time": {
       "year": 1928,
       "ad": true,
@@ -122,7 +122,7 @@
   },
   {
     "title": "Charles Darwin publishes \"On the Origin of Species,\" ",
-    "image": "https://surfaceimpression.digital/wp-content/uploads/2017/04/Portrait_of_Charles_Darwin._Wellcome_M0010103.jpg",
+    "image": "./images/events/darwin-origin-of-species.svg",
     "time": {
       "year": 1859,
       "ad": true,
@@ -133,7 +133,7 @@
   },
   {
     "title": "Apollo 11 mission to Moon",
-    "image": "https://cdn.history.com/sites/2/2016/05/Buzz_Aldrin_Apollo_Spacesuit.jpg",
+    "image": "./images/events/apollo-11-moon-landing.svg",
     "time": {
       "year": 1969,
       "ad": true,
@@ -144,7 +144,7 @@
   },
   {
     "title": "The attack on Pearl Harbor",
-    "image": "https://bloximages.chicago2.vip.townnews.com/tucson.com/content/tncms/assets/v3/editorial/3/c3/3c30679d-77fa-5b02-8650-b3eeb311d565/5a131aad78187.image.jpg?resize=1200%2C1544",
+    "image": "./images/events/attack-on-pearl-harbor.svg",
     "time": {
       "year": 1941,
       "ad": true,
@@ -155,7 +155,7 @@
   },
   {
     "title": "Magna Carta is sealed",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/1280px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg",
+    "image": "./images/events/magna-carta-sealed.svg",
     "time": {
       "year": 1215,
       "ad": true,
@@ -166,7 +166,7 @@
   },
   {
     "title": "Gutenberg prints the 42-line Bible",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/1280px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg",
+    "image": "./images/events/gutenberg-bible.svg",
     "time": {
       "year": 1455,
       "ad": true,
@@ -175,10 +175,9 @@
       "display": 1455
     }
   },
-
   {
     "title": "Spanish Armada is defeated",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Vald%C3%A9s_surrenders_to_Francis_Drake_aboard_Revenge.jpg",
+    "image": "./images/events/spanish-armada-defeated.svg",
     "time": {
       "year": 1588,
       "ad": true,
@@ -189,7 +188,7 @@
   },
   {
     "title": "The United States Declaration of Independence",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Us_declaration_independence.jpg",
+    "image": "./images/events/us-declaration-of-independence.svg",
     "time": {
       "year": 1776,
       "ad": true,
@@ -200,7 +199,7 @@
   },
   {
     "title": "French Revolution begins with the storming of the Bastille",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prise_de_la_Bastille.jpg",
+    "image": "./images/events/french-revolution-bastille.svg",
     "time": {
       "year": 1789,
       "ad": true,
@@ -211,7 +210,7 @@
   },
   {
     "title": "Battle of Waterloo",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Battle_of_Waterloo_1815.PNG",
+    "image": "./images/events/battle-of-waterloo.svg",
     "time": {
       "year": 1815,
       "ad": true,
@@ -222,7 +221,7 @@
   },
   {
     "title": "American Civil War begins",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Bombardment_of_Fort_Sumter.jpg",
+    "image": "./images/events/american-civil-war.svg",
     "time": {
       "year": 1861,
       "ad": true,
@@ -233,7 +232,7 @@
   },
   {
     "title": "Telephone patented by Alexander Graham Bell",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Alexander_Graham_Bell.jpg",
+    "image": "./images/events/telephone-patented.svg",
     "time": {
       "year": 1876,
       "ad": true,
@@ -244,7 +243,7 @@
   },
   {
     "title": "World War I begins",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Ferdinand_Schmutzer_-_Kaiser_Wilhelm_II.jpg",
+    "image": "./images/events/world-war-i-begins.svg",
     "time": {
       "year": 1914,
       "ad": true,
@@ -255,7 +254,7 @@
   },
   {
     "title": "Women gain voting rights in the United States",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Suffragists_Parade_Down_Fifth_Avenue_1917.jpg",
+    "image": "./images/events/women-gain-voting-rights.svg",
     "time": {
       "year": 1920,
       "ad": true,
@@ -266,7 +265,7 @@
   },
   {
     "title": "Stock Market Crash triggers the Great Depression",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Crowd_outside_NYSE_1929.jpg",
+    "image": "./images/events/stock-market-crash.svg",
     "time": {
       "year": 1929,
       "ad": true,
@@ -277,7 +276,7 @@
   },
   {
     "title": "World War II ends in Europe",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Celebration_in_Paris_1944.jpg",
+    "image": "./images/events/world-war-ii-ends-europe.svg",
     "time": {
       "year": 1945,
       "ad": true,
@@ -288,7 +287,7 @@
   },
   {
     "title": "India gains independence",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Indian_Independence_Day_1947.jpg",
+    "image": "./images/events/india-gains-independence.svg",
     "time": {
       "year": 1947,
       "ad": true,
@@ -299,7 +298,7 @@
   },
   {
     "title": "UN adopts the Universal Declaration of Human Rights",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Eleanor_Roosevelt_UDHR.jpg",
+    "image": "./images/events/universal-declaration-human-rights.svg",
     "time": {
       "year": 1948,
       "ad": true,
@@ -310,7 +309,7 @@
   },
   {
     "title": "First successful ascent of Mount Everest",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Everest_kalapatthar_crop.jpg",
+    "image": "./images/events/mount-everest-ascent.svg",
     "time": {
       "year": 1953,
       "ad": true,
@@ -321,7 +320,7 @@
   },
   {
     "title": "Berlin Wall is constructed",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Berlinermauer.jpg",
+    "image": "./images/events/berlin-wall-constructed.svg",
     "time": {
       "year": 1961,
       "ad": true,
@@ -332,7 +331,7 @@
   },
   {
     "title": "Human Genome Project is completed",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/DNA_Overview2.png",
+    "image": "./images/events/human-genome-project.svg",
     "time": {
       "year": 2003,
       "ad": true,
@@ -343,7 +342,7 @@
   },
   {
     "title": "Smartphone era begins with first iPhone launch",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Steve_Jobs_Headshot_2010-CROP.jpg/250px-Steve_Jobs_Headshot_2010-CROP.jpg",
+    "image": "./images/events/iphone-launch.svg",
     "time": {
       "year": 2007,
       "ad": true,
@@ -354,7 +353,7 @@
   },
   {
     "title": "WHO declares COVID-19 a global pandemic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Coronavirus._SARS-CoV-2.png/250px-Coronavirus._SARS-CoV-2.png",
+    "image": "./images/events/covid-19-pandemic.svg",
     "time": {
       "year": 2020,
       "ad": true,

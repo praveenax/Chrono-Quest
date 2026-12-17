@@ -69,6 +69,7 @@ test("completes one round and shows score", async () => {
 
 test("switches between the game and card preview", () => {
   render(<App />);
+  openGame();
 
   fireEvent.click(screen.getByRole("button", { name: "Open Preview Section" }));
   expect(screen.getByText("Cards Preview / Data Test")).toBeInTheDocument();

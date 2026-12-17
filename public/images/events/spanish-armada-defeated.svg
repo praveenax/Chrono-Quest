@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Spanish Armada is defeated</title>
+  <desc id="desc">Abstract historical illustration for Spanish Armada is defeated.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143f4e"/>
+      <stop offset="1" stop-color="#2a707c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#efb45e" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#efb45e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <g stroke="#f6f3e4" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  
+    <path d="M168 302h310l-44 56H212z" fill="#f6f3e4" fill-opacity=".16" stroke="#f6f3e4" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M262 300V112M368 300V142M262 134c-50 40-64 92-52 152h52zM368 160c58 30 82 78 70 140h-70z" fill="#efb45e" fill-opacity=".72" stroke="#f6f3e4" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M96 374c42-24 82-24 124 0s84 24 126 0 84-24 126 0 56 18 84 0" fill="none" stroke="#f6f3e4" stroke-width="8" stroke-linecap="round" opacity=".68"/>
+  
+  <rect x="20" y="20" width="600" height="440" rx="26" fill="none" stroke="#f6f3e4" stroke-opacity=".34" stroke-width="2"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#f6f3e4" opacity=".82">MARITIME</text>
+  <circle cx="580" cy="50" r="7" fill="#efb45e"/>
+</svg>
