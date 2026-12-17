@@ -89,7 +89,9 @@ function PreviewSection() {
               />
               <div className="previewCardTitle">{card.title}</div>
               <div className="previewCardDate">{card.time.display}</div>
-              <div className="previewCardMeta">{formatDate(card.time)}</div>
+              {card.time.display !== String(card.time.year) && (
+                <div className="previewCardMeta">{formatDate(card.time)}</div>
+              )}
             </div>
           );
         })}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Galileo first observes moons orbiting Jupiter</title>
+  <desc id="desc">Abstract historical illustration for Galileo first observes moons orbiting Jupiter.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13434b"/>
+      <stop offset="1" stop-color="#327771"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#e4ba69" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#e4ba69" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <g stroke="#fff6de" stroke-opacity=".11" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  
+    <circle cx="320" cy="230" r="78" fill="#e4ba69" opacity=".9"/>
+    <path d="M246 198c30-24 66-34 104-28" fill="none" stroke="#fff6de" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="320" cy="230" rx="196" ry="72" fill="none" stroke="#fff6de" stroke-width="8" opacity=".75" transform="rotate(-18 320 230)"/>
+    <ellipse cx="320" cy="230" rx="160" ry="56" fill="none" stroke="#e4ba69" stroke-width="6" opacity=".8" transform="rotate(32 320 230)"/>
+    <circle cx="506" cy="180" r="11" fill="#fff6de"/>
+    <circle cx="132" cy="270" r="8" fill="#e4ba69"/>
+    <circle cx="166" cy="140" r="5" fill="#fff6de"/>
+    <circle cx="498" cy="300" r="6" fill="#fff6de"/>
+  
+  <rect x="20" y="20" width="600" height="440" rx="26" fill="none" stroke="#fff6de" stroke-opacity=".34" stroke-width="2"/>
+  <text x="42" y="54" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#fff6de" opacity=".82">ASTRONOMY</text>
+  <circle cx="580" cy="50" r="7" fill="#e4ba69"/>
+</svg>

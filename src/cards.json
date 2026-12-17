@@ -29,7 +29,7 @@
       "ad": true,
       "month": 12,
       "day": 17,
-      "display": 1447
+      "display": "17 Dec 1903"
     }
   },
   {
@@ -77,14 +77,14 @@
     }
   },
   {
-    "title": "Black Death",
+    "title": "Black Death reaches Sicily",
     "image": "./images/events/black-death.svg",
     "time": {
-      "year": 1346,
+      "year": 1347,
       "ad": true,
       "month": 1,
       "day": 1,
-      "display": "13th Century"
+      "display": "1347"
     }
   },
   {
@@ -360,6 +360,303 @@
       "month": 3,
       "day": 11,
       "display": "11th March 2020"
+    }
+  },
+  {
+    "title": "Theodosius dies and his sons inherit a divided empire",
+    "image": "./images/events/theodosius-succession.svg",
+    "time": {
+      "year": 395,
+      "ad": true,
+      "month": 1,
+      "day": 17,
+      "display": "17 Jan 395"
+    }
+  },
+  {
+    "title": "Alaric's Visigoths enter Rome",
+    "image": "./images/events/alaric-enters-rome.svg",
+    "time": {
+      "year": 410,
+      "ad": true,
+      "month": 8,
+      "day": 24,
+      "display": "24 Aug 410"
+    }
+  },
+  {
+    "title": "Vandals capture Carthage",
+    "image": "./images/events/carthage-captured.svg",
+    "time": {
+      "year": 439,
+      "ad": true,
+      "month": 10,
+      "day": 19,
+      "display": "19 Oct 439"
+    }
+  },
+  {
+    "title": "The Council of Chalcedon opens",
+    "image": "./images/events/council-of-chalcedon.svg",
+    "time": {
+      "year": 451,
+      "ad": true,
+      "month": 10,
+      "day": 8,
+      "display": "8 Oct 451"
+    }
+  },
+  {
+    "title": "Hagia Sophia is dedicated in Constantinople",
+    "image": "./images/events/hagia-sophia.svg",
+    "time": {
+      "year": 537,
+      "ad": true,
+      "month": 12,
+      "day": 27,
+      "display": "27 Dec 537"
+    }
+  },
+  {
+    "title": "The Tang dynasty is proclaimed in China",
+    "image": "./images/events/tang-dynasty.svg",
+    "time": {
+      "year": 618,
+      "ad": true,
+      "month": 6,
+      "day": 18,
+      "display": "18 Jun 618"
+    }
+  },
+  {
+    "title": "Charlemagne is crowned emperor in Rome",
+    "image": "./images/events/charlemagne-coronation.svg",
+    "time": {
+      "year": 800,
+      "ad": true,
+      "month": 12,
+      "day": 25,
+      "display": "25 Dec 800"
+    }
+  },
+  {
+    "title": "The dated Diamond Sutra scroll is printed in China",
+    "image": "./images/events/diamond-sutra.svg",
+    "time": {
+      "year": 868,
+      "ad": true,
+      "month": 5,
+      "day": 11,
+      "display": "11 May 868"
+    }
+  },
+  {
+    "title": "William of Normandy wins the Battle of Hastings",
+    "image": "./images/events/hastings.svg",
+    "time": {
+      "year": 1066,
+      "ad": true,
+      "month": 10,
+      "day": 14,
+      "display": "14 Oct 1066"
+    }
+  },
+  {
+    "title": "Crusaders capture Jerusalem",
+    "image": "./images/events/jerusalem-captured.svg",
+    "time": {
+      "year": 1099,
+      "ad": true,
+      "month": 7,
+      "day": 15,
+      "display": "15 Jul 1099"
+    }
+  },
+  {
+    "title": "Saladin retakes Jerusalem",
+    "image": "./images/events/saladin-jerusalem.svg",
+    "time": {
+      "year": 1187,
+      "ad": true,
+      "month": 10,
+      "day": 2,
+      "display": "2 Oct 1187"
+    }
+  },
+  {
+    "title": "The Fourth Crusade captures Constantinople",
+    "image": "./images/events/constantinople-crusade.svg",
+    "time": {
+      "year": 1204,
+      "ad": true,
+      "month": 4,
+      "day": 13,
+      "display": "13 Apr 1204"
+    }
+  },
+  {
+    "title": "Kublai Khan proclaims the Yuan dynasty",
+    "image": "./images/events/yuan-dynasty.svg",
+    "time": {
+      "year": 1271,
+      "ad": true,
+      "month": 12,
+      "day": 18,
+      "display": "18 Dec 1271"
+    }
+  },
+  {
+    "title": "The Ming dynasty is proclaimed in China",
+    "image": "./images/events/ming-proclamation.svg",
+    "time": {
+      "year": 1368,
+      "ad": true,
+      "month": 1,
+      "day": 23,
+      "display": "23 Jan 1368"
+    }
+  },
+  {
+    "title": "Zheng He departs on his first treasure voyage",
+    "image": "./images/events/zheng-he-voyage.svg",
+    "time": {
+      "year": 1405,
+      "ad": true,
+      "month": 7,
+      "day": 11,
+      "display": "11 Jul 1405"
+    }
+  },
+  {
+    "title": "Ottoman forces capture Constantinople",
+    "image": "./images/events/ottoman-constantinople.svg",
+    "time": {
+      "year": 1453,
+      "ad": true,
+      "month": 5,
+      "day": 29,
+      "display": "29 May 1453"
+    }
+  },
+  {
+    "title": "Vasco da Gama reaches Calicut by sea",
+    "image": "./images/events/da-gama-calicut.svg",
+    "time": {
+      "year": 1498,
+      "ad": true,
+      "month": 5,
+      "day": 20,
+      "display": "20 May 1498"
+    }
+  },
+  {
+    "title": "The Victoria returns to Spain after circling the globe",
+    "image": "./images/events/victoria-returns.svg",
+    "time": {
+      "year": 1522,
+      "ad": true,
+      "month": 9,
+      "day": 6,
+      "display": "6 Sep 1522"
+    }
+  },
+  {
+    "title": "Babur wins the First Battle of Panipat",
+    "image": "./images/events/first-panipat.svg",
+    "time": {
+      "year": 1526,
+      "ad": true,
+      "month": 4,
+      "day": 21,
+      "display": "21 Apr 1526"
+    }
+  },
+  {
+    "title": "The Tokugawa army wins at Sekigahara",
+    "image": "./images/events/sekigahara.svg",
+    "time": {
+      "year": 1600,
+      "ad": true,
+      "month": 10,
+      "day": 21,
+      "display": "21 Oct 1600"
+    }
+  },
+  {
+    "title": "Galileo first observes moons orbiting Jupiter",
+    "image": "./images/events/galileo-jupiter.svg",
+    "time": {
+      "year": 1610,
+      "ad": true,
+      "month": 1,
+      "day": 7,
+      "display": "7 Jan 1610"
+    }
+  },
+  {
+    "title": "The Taj Mahal's patron Shah Jahan becomes emperor",
+    "image": "./images/events/shah-jahan-accession.svg",
+    "time": {
+      "year": 1628,
+      "ad": true,
+      "month": 2,
+      "day": 4,
+      "display": "4 Feb 1628"
+    }
+  },
+  {
+    "title": "The Peace of Westphalia treaties are signed",
+    "image": "./images/events/peace-of-westphalia.svg",
+    "time": {
+      "year": 1648,
+      "ad": true,
+      "month": 10,
+      "day": 24,
+      "display": "24 Oct 1648"
+    }
+  },
+  {
+    "title": "Newton publishes the Principia",
+    "image": "./images/events/newton-principia.svg",
+    "time": {
+      "year": 1687,
+      "ad": true,
+      "month": 7,
+      "day": 5,
+      "display": "5 Jul 1687"
+    }
+  },
+  {
+    "title": "The first untethered crewed hot-air balloon flies over Paris",
+    "image": "./images/events/paris-balloon.svg",
+    "time": {
+      "year": 1783,
+      "ad": true,
+      "month": 11,
+      "day": 21,
+      "display": "21 Nov 1783"
+    }
+  },
+  {
+    "title": "Haiti declares independence",
+    "image": "./images/events/haitian-independence.svg",
+    "time": {
+      "year": 1804,
+      "ad": true,
+      "month": 1,
+      "day": 1,
+      "display": "1 Jan 1804"
+    }
+  },
+  {
+    "title": "The Suez Canal officially opens",
+    "image": "./images/events/suez-canal.svg",
+    "time": {
+      "year": 1869,
+      "ad": true,
+      "month": 11,
+      "day": 17,
+      "display": "17 Nov 1869"
     }
   }
 ]
