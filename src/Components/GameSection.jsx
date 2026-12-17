@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import cards from "../cards.json";
 import TopSection from "./TopSection";
 import CentralCard from "./CentralCard";
@@ -38,6 +38,17 @@ function GameSection({ gameover, setGameover }) {
   const [highScore, setHighScore] = useState(() => getHighScore());
   const [awaitingDecision, setAwaitingDecision] = useState(false);
   const [misplacedIndex, setMisplacedIndex] = useState(null);
+  const effectPlayer = useRef(null);
+
+  function playEffect(name) {
+    const audio = effectPlayer.current;
+    if (!audio) return;
+    audio.src = `${import.meta.env.BASE_URL}effects/${name}.mp3`;
+    audio.volume = 0.55;
+    audio.play()?.catch(() => {
+      // Gameplay can continue when the browser blocks audio.
+    });
+  }
 
   const playableCards = useMemo(() => validateAndNormalizeCards(cards), []);
   const {
@@ -65,6 +76,7 @@ function GameSection({ gameover, setGameover }) {
   } = useTimelineState(playableCards);
 
   const { timeLeft, startTimer, stopTimer } = useGameTimer(() => {
+    playEffect("Time expired");
     setAwaitingDecision(false);
     bustRound(stopTimer);
   });
@@ -84,6 +96,7 @@ function GameSection({ gameover, setGameover }) {
     setAwaitingDecision(false);
     beginRound();
     startRound();
+    playEffect("Draw an event");
     if (isTimedMode) {
       startTimer(90);
     }
@@ -102,6 +115,7 @@ function GameSection({ gameover, setGameover }) {
     const { nextTimeline, placedAt } = insertion;
 
     if (!isPlacementCorrect(nextTimeline, placedAt)) {
+      playEffect("Wrong placement");
       setMisplacedIndex(placedAt);
       setAwaitingDecision(false);
       bustRound(stopTimer);
@@ -111,11 +125,13 @@ function GameSection({ gameover, setGameover }) {
     registerCorrectPlacement();
 
     if (nextTimeline.length >= TIMELINE_SLOTS) {
+      playEffect("Bank the pot");
       setAwaitingDecision(false);
       bankPot(stopTimer, "perfect");
       return;
     }
 
+    playEffect("Correct placement");
     setAwaitingDecision(true);
   };
 
@@ -125,6 +141,7 @@ function GameSection({ gameover, setGameover }) {
     }
 
     setAwaitingDecision(false);
+    playEffect("Bank the pot");
     bankPot(stopTimer, "banked");
   };
 
@@ -137,7 +154,10 @@ function GameSection({ gameover, setGameover }) {
     setAwaitingDecision(false);
 
     if (!hasNext) {
+      playEffect("Bank the pot");
       bankPot(stopTimer, "banked");
+    } else {
+      playEffect("Risk it");
     }
   };
 
@@ -147,6 +167,7 @@ function GameSection({ gameover, setGameover }) {
 
   return (
     <div id="gamesection" className="flex w_100">
+      <audio ref={effectPlayer} preload="none" />
       <TopSection
         score={score}
         pot={pot}
