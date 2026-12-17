@@ -20,7 +20,8 @@ function RoundReview({ timeline, outcome, misplacedIndex }) {
   }
 
   return (
-    <section className="roundReview" aria-label="Round review">
+    <details className="roundReview">
+      <summary>Round review</summary>
       <p>{explanation}</p>
       {timeline.length === 1 ? (
         <p>Only the anchor was placed. There are no pairs to compare.</p>
@@ -41,7 +42,7 @@ function RoundReview({ timeline, outcome, misplacedIndex }) {
           })}
         </ol>
       )}
-    </section>
+    </details>
   );
 }
 

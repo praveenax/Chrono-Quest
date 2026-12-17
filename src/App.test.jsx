@@ -106,7 +106,14 @@ test("risks through a perfect round and banks the full pot", async () => {
   insertAfter("Event E", "Event D");
 
   expect(await screen.findByText("Perfect Timeline!")).toBeInTheDocument();
+  const summary = screen.getByText("Round review");
+  const review = summary.closest("details");
+  expect(review.open).toBe(false);
+  fireEvent.click(summary);
+  expect(review.open).toBe(true);
   expect(screen.getAllByText("Correct", { exact: true })).toHaveLength(4);
+  fireEvent.click(summary);
+  expect(review.open).toBe(false);
   expect(screen.getByText(/Score 200/)).toBeInTheDocument();
   expect(screen.getByText("+200 banked this round")).toBeInTheDocument();
 });

@@ -6,7 +6,8 @@
 
 :root {
   --font-display: "Marcellus_SC", Georgia, "Times New Roman", serif;
-  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:
+    "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --ink-950: #061419;
   --ink-900: #0a1f25;
   --ink-800: #0d2a31;
@@ -574,6 +575,7 @@
 #timeline-wrap {
   display: flex;
   align-items: center;
+  justify-content: safe center;
   gap: clamp(8px, 1.45vw, 16px);
   width: 100%;
   max-width: 1180px;
@@ -847,6 +849,12 @@
   line-height: 1.45;
 }
 
+.roundReview summary {
+  padding: 8px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
 .roundReview ol {
   list-style: none;
   padding: 0;
@@ -859,8 +867,12 @@
   border-top: 1px solid rgba(16, 52, 54, 0.18);
 }
 
-.pairCorrect { color: #216246; }
-.pairReversed { color: #962f23; }
+.pairCorrect {
+  color: #216246;
+}
+.pairReversed {
+  color: #962f23;
+}
 
 .gameoverModal #timeline {
   width: 100%;
@@ -875,8 +887,8 @@
 }
 
 .gameoverModal #timeline-wrap {
-  justify-content: safe center;
   padding: 6px 2px 10px;
+  padding-top: 12px;
 }
 
 .gameoverModal .timelineItem {
